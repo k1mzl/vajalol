@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, session, jsonify
+from flask import Flask, render_template, request, redirect, session
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
 import os
@@ -62,11 +62,6 @@ class Post(db.Model):
     content = db.Column(db.Text)
 
     image = db.Column(db.String(200))
-
-    likes = db.Column(
-        db.Integer,
-        default=0
-    )
 
     user_id = db.Column(
         db.Integer,
@@ -210,23 +205,6 @@ def add_post():
         return redirect("/")
 
     return render_template("add_post.html")
-
-
-# -------------------
-# LIKE
-# -------------------
-@app.route("/like/<int:id>", methods=["POST"])
-def like(id):
-
-    post = Post.query.get(id)
-
-    post.likes += 1
-
-    db.session.commit()
-
-    return jsonify({
-        "likes": post.likes
-    })
 
 
 # -------------------

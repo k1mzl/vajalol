@@ -37,44 +37,11 @@
 
         {% endif %}
 
-        <p>
-            ❤️
-            <span id="likes-{{ post.id }}">
-                {{ post.likes }}
-            </span>
-        </p>
-
-        <button onclick="likePost({{ post.id }})">
-            Like
-        </button>
-
     </div>
 
     <hr>
 
     {% endfor %}
-
-<script>
-
-function likePost(id) {
-
-    fetch(`/like/${id}`, {
-        method: "POST"
-    })
-
-    .then(response => response.json())
-
-    .then(data => {
-
-        document.getElementById(
-            `likes-${id}`
-        ).innerText = data.likes;
-
-    });
-
-}
-
-</script>
 
 </body>
 </html>
